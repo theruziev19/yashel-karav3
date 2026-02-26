@@ -6,6 +6,7 @@ if (menuBtn && mobileNav) {
     mobileNav.classList.toggle("is-open", isOpen);
     mobileNav.setAttribute("aria-hidden", isOpen ? "false" : "true");
     menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuBtn.textContent = isOpen ? "Закрыть" : "Меню";
   };
 
   menuBtn.setAttribute("aria-controls", "mobileNav");
@@ -26,6 +27,26 @@ if (menuBtn && mobileNav) {
   });
 }
 
+// Topbar style switch for hero/inner pages
+const topbar = document.querySelector(".homeRefTopbar");
+if (topbar) {
+  const isInnerPage = document.body.classList.contains("refInnerPage");
+
+  const updateTopbarState = () => {
+    if (isInnerPage) {
+      topbar.classList.add("is-solid");
+      return;
+    }
+
+    const threshold = Math.max(window.innerHeight * 0.45, 220);
+    topbar.classList.toggle("is-solid", window.scrollY > threshold);
+  };
+
+  updateTopbarState();
+  window.addEventListener("scroll", updateTopbarState, { passive: true });
+  window.addEventListener("resize", updateTopbarState);
+}
+
 // Year
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
@@ -41,7 +62,7 @@ const note = document.getElementById("formNote");
 if (form && note) {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    note.textContent = "Заявка отправлена (демо). Подключим Telegram/почту/CRM.";
+    note.textContent = "Заявка отправлена (демо). Подключим Telegram, почту или CRM.";
     form.reset();
   });
 }
