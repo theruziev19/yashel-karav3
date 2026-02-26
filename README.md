@@ -1,4 +1,4 @@
-https://theruziev19.github.io/Yashel-Kara/
+[https://theruziev19.github.io/Yashel-Kara/](https://theruziev19.github.io/yashel-karav3/)
 
 ## Как запустить локально
 
